@@ -4,6 +4,10 @@ Each morning, an order operations team can review 20 shipments. This project rep
 
 ## Run locally
 
+You can also run `streamlit run app.py` after installing the requirements to explore
+the bundled portfolio snapshot. It contains historical queue scores and outcomes
+with replacement order IDs. The app prefers the locally regenerated backtest when available.
+
 Use Python 3.12. Download and unzip the Olist dataset from Kaggle, then put these five files in `data/raw/`.
 
 ```text
@@ -61,3 +65,12 @@ Nearest deadline found **251 more distinct late orders**. Logistic regression ga
 | `app.py` | Explore the queues and backtest results in Streamlit |
 
 Both scripts can be rerun with the same commands. They write `orders.parquet`, `quality_report.csv`, `backtest.parquet`, `summary_q20.csv` and `daily_q20.csv` to `data/processed/`. Use the summary CSV to check the table above and the daily CSV to check a selected date at quota 20. Streamlit reads `backtest.parquet` and recomputes metrics for the selected quota.
+
+## Hosted demo
+
+Deploy `app.py` from `main` on [Streamlit Community Cloud](https://share.streamlit.io/)
+using Python 3.12. The server reads `demo/backtest.parquet` directly.
+Regenerate that file with `python export_demo.py` after running the pipeline and
+evaluation. The snapshot is adapted from the
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+and is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

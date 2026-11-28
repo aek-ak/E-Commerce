@@ -14,7 +14,7 @@ from metrics import (
     TRAIN_START,
     metrics_for_quota,
 )
-from pipeline import PROCESSED, RAW, SOURCE_FILES
+from pipeline import PROCESSED, RAW, ROOT, SOURCE_FILES
 
 st.set_page_config(page_title="Olist Order Risk Queue", layout="wide")
 
@@ -163,6 +163,14 @@ def backtest_view(summary, daily, quota):
 st.title("Olist Order Risk Queue")
 st.info("Historical simulation · Orders prioritized at 09:00 using the Olist dataset.")
 backtest = PROCESSED / "backtest.parquet"
+if not backtest.is_file():
+    backtest = ROOT / "demo" / "backtest.parquet"
+    if backtest.is_file():
+        st.caption(
+            "Portfolio snapshot with demo order IDs. "
+            "Source: [Olist via Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) "
+            "· [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)."
+        )
 if not backtest.is_file():
     missing = [filename for filename in SOURCE_FILES.values() if not (RAW / filename).is_file()]
     st.warning("Evaluation results are pending. Build the backtest to open the demo.")
