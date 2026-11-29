@@ -1,5 +1,7 @@
 # Olist Order Risk Queue
 
+**[Open the live Streamlit demo](https://olist-order-risk-queue-aek-ak.streamlit.app/)** · No sign-in required.
+
 Each morning, an order operations team can review 20 shipments. This project replays their **09:00 queue** and compares two ways to decide which orders to inspect first. It is a historical simulation using the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
 ## Run locally
